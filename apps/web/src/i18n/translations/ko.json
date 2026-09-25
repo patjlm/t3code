@@ -21854,5 +21854,8 @@
   "e7099a2abf7a2773": "tts 텍스트 음성 변환 소리 내어 읽기 음성 재생 Grok OpenRouter ElevenLabs",
   "9cbfb8fc9be6b579": ["풀 리퀘스트 ", ["references"], " 감시 중"],
   "8aa9ad39cfb09049": "릴레이가 이 환경의 에이전트 활동 업데이트를 제한하고 있습니다.",
-  "2e3ed5d75a1cce95": "혼합"
+  "2e3ed5d75a1cce95": "혼합",
+  "0ba0562438ab50d6": "Require Cmd/Ctrl-click to open links and file paths in the terminal, so a plain click selects the text instead.",
+  "0e364206b4c93e8d": "Reset terminal link modifier click to default",
+  "1668041f3b0a76ab": "Require Cmd/Ctrl-click to open terminal links"
 }
