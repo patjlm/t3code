@@ -17,6 +17,7 @@ import { Atom, AsyncResult } from "effect/reactivity";
 import type { GhosttyTerminalSurfaceOptions } from "~/terminal/ghostty/surface";
 import { AppAtomRegistryProvider, appAtomRegistry } from "../rpc/atomRegistry";
 import { useRightPanelStore } from "../rightPanelStore";
+import { resolveTerminalPaneLayout } from "../terminalPaneLayout";
 import { useTerminalUiStateStore } from "../terminalUiStateStore";
 import { extractTerminalLinks } from "../terminal-links";
 import { expect, it, vi } from "vite-plus/test";
@@ -275,7 +276,13 @@ function Drawer(props: {
       height={240}
       terminalIds={terminalIds}
       activeTerminalId={activeTerminalId}
-      terminalGroups={[{ id: "group-1", terminalIds }]}
+      terminalGroups={[
+        {
+          id: "group-1",
+          terminalIds,
+          layout: resolveTerminalPaneLayout(undefined, terminalIds),
+        },
+      ]}
       activeTerminalGroupId="group-1"
       onSplitTerminal={() => {}}
       onSplitTerminalVertical={() => {}}

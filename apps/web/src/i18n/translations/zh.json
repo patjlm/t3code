@@ -21200,5 +21200,9 @@
       }
     ]
   ],
-  "4ffc7bec32e0b867": ["导航项：已启用 ", ["enabled"], "/", ["total"], " 项"]
+  "4ffc7bec32e0b867": ["导航项：已启用 ", ["enabled"], "/", ["total"], " 项"],
+  "0ba0562438ab50d6": "Require Cmd/Ctrl-click to open links and file paths in the terminal, so a plain click selects the text instead.",
+  "0e364206b4c93e8d": "Reset terminal link modifier click to default",
+  "1668041f3b0a76ab": "Require Cmd/Ctrl-click to open terminal links",
+  "2e3ed5d75a1cce95": "混合"
 }
