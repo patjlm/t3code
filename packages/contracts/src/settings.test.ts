@@ -17,10 +17,12 @@ import {
   resolveProviderInstanceEnabled,
   ServerSettings,
   ServerSettingsPatch,
+  ClientSettingsPatch,
   withIdleCompaction,
 } from "./settings.ts";
 
 const decodeClientSettings = Schema.decodeUnknownSync(ClientSettingsSchema);
+const decodeClientSettingsPatch = Schema.decodeUnknownSync(ClientSettingsPatch);
 const encodeClientSettings = Schema.encodeSync(ClientSettingsSchema);
 const decodeServerSettings = Schema.decodeUnknownSync(ServerSettings);
 const encodeProviderInstanceEnvironment = Schema.encodeSync(ProviderInstanceEnvironment);
@@ -316,5 +318,22 @@ describe("server model preferences", () => {
     const input = { favorites: [], providerModelPreferences: {} };
     expect(encodeServerSettings(decodeServerSettings(input))).toMatchObject(input);
     expect(decodeServerSettingsPatch(input)).toEqual(input);
+  });
+});
+
+describe("ClientSettings terminal link modifier click", () => {
+  it("defaults to off so a plain click keeps opening terminal links", () => {
+    expect(decodeClientSettings({}).terminalLinksRequireModifierClick).toBe(false);
+  });
+
+  it("accepts an explicit opt-in", () => {
+    expect(
+      decodeClientSettings({ terminalLinksRequireModifierClick: true })
+        .terminalLinksRequireModifierClick,
+    ).toBe(true);
+    expect(
+      decodeClientSettingsPatch({ terminalLinksRequireModifierClick: true })
+        .terminalLinksRequireModifierClick,
+    ).toBe(true);
   });
 });
